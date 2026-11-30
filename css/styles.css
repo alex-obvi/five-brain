@@ -1,0 +1,181 @@
+/* Proofs & Refutations — classroom chalkboard aesthetic */
+
+:root {
+  --board: #2e4034;
+  --board-edge: #1c2a20;
+  --chalk: #e8e4d8;
+  --chalk-dim: #a8a698;
+  --paper: #f4f0e6;
+  --ink: #26241f;
+  --accent: #b3541e;
+  --accent-soft: #e8d5c4;
+  --good: #2e7d32;
+  --warn: #a37808;
+  --dead: #8a8a8a;
+  --ledger: #efe9da;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.hidden { display: none !important; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  clip: rect(0 0 0 0); overflow: hidden;
+}
+
+.banner {
+  background: var(--warn); color: #fff;
+  padding: 0.5rem 1rem; font-size: 0.9rem;
+}
+
+.topbar {
+  display: flex; align-items: baseline; gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--ink); color: var(--chalk);
+}
+.topbar h1 { font-size: 1.25rem; margin: 0; }
+.topbar-sub { margin: 0; font-style: italic; color: var(--chalk-dim); font-size: 0.9rem; }
+.topbar-actions { margin-left: auto; display: flex; gap: 0.5rem; }
+
+button {
+  font: inherit;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: var(--accent-soft); }
+button:disabled { opacity: 0.45; cursor: default; }
+button.ghost { background: transparent; color: inherit; border-color: currentColor; }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(380px, 1.4fr) minmax(340px, 1fr) 300px;
+  gap: 1rem;
+  padding: 1rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+/* ---- Blackboard ---- */
+.blackboard {
+  background: var(--board);
+  border: 10px solid var(--board-edge);
+  border-radius: 6px;
+  padding: 1rem;
+  color: var(--chalk);
+  min-height: 560px;
+  display: flex; flex-direction: column;
+}
+.board-heading { font-style: italic; color: var(--chalk-dim); margin-bottom: 0.5rem; }
+.stage { flex: 1; display: flex; align-items: center; justify-content: center; }
+.stage svg { max-width: 100%; height: auto; }
+
+/* SVG figure pieces */
+.el { cursor: pointer; }
+.el.counted { filter: drop-shadow(0 0 3px #ffd54f); }
+.el.hidden-part.hit { stroke: #ffd54f !important; }
+.vtx circle { fill: var(--chalk); stroke: var(--board-edge); }
+.vtx.counted circle { fill: #ffd54f; }
+.edge-p { stroke: var(--chalk); stroke-width: 2.5; fill: none; }
+.edge-p.counted { stroke: #ffd54f; stroke-width: 3.5; }
+.fce { fill: rgba(232, 228, 216, 0.10); stroke: rgba(232, 228, 216, 0.55); stroke-width: 1.5; }
+.fce.counted { fill: rgba(255, 213, 79, 0.28); }
+.silhouette { stroke: var(--chalk); stroke-width: 3; fill: rgba(232, 228, 216, 0.10); }
+.hidden-edge { stroke: var(--chalk-dim); stroke-width: 1.8; stroke-dasharray: 5 4; fill: none; }
+.removed-face { fill: rgba(179, 84, 30, 0.5); stroke: var(--accent); stroke-width: 2; }
+.diag { stroke: var(--chalk-dim); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.spoke { stroke: var(--chalk-dim); stroke-width: 1.2; stroke-dasharray: 3 3; }
+
+.count-tally {
+  min-height: 2.2rem;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+}
+.count-tally .tally-v { color: #ffd54f; }
+.board-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.board-actions button { border-color: var(--chalk); background: transparent; color: var(--chalk); }
+.board-actions button:hover:not(:disabled) { background: rgba(255, 213, 79, 0.15); }
+
+/* ---- Classroom column ---- */
+.classroom {
+  display: flex; flex-direction: column;
+  background: #fff;
+  border: 1px solid #d8d2c2;
+  border-radius: 6px;
+  padding: 1rem;
+  max-height: 78vh;
+}
+.transcript {
+  flex: 1; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 0.6rem;
+  padding-right: 0.25rem;
+  min-height: 200px;
+}
+.line { line-height: 1.45; }
+.line .speaker { font-weight: bold; color: var(--accent); margin-right: 0.4rem; }
+.line.quote .text { font-style: italic; }
+.line .quote-mark { color: var(--chalk-dim); font-size: 0.85rem; margin-left: 0.4rem; }
+
+.beat { margin-top: 0.75rem; }
+.beat-sep { border: 0; border-top: 1px dashed #d8d2c2; margin: 0.5rem 0; }
+
+.choices {
+  margin-top: 0.75rem;
+  display: flex; flex-direction: column; gap: 0.5rem;
+}
+.choice {
+  text-align: left;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  padding: 0.6rem 0.8rem;
+  background: var(--paper);
+}
+.choice .choice-label { font-weight: bold; display: block; }
+.choice .choice-cost { display: block; font-size: 0.85rem; color: #6b6455; font-style: italic; margin-top: 0.25rem; }
+.choice:hover:not(:disabled) { border-color: var(--accent); }
+
+/* ---- Ledger ---- */
+.ledger {
+  background: var(--ledger);
+  border: 1px solid #d8d2c2;
+  border-radius: 6px;
+  padding: 1rem;
+  font-size: 0.92rem;
+  align-self: start;
+}
+.ledger h2 { margin: 0 0 0.5rem; font-size: 1.05rem; }
+.ledger-theorem { border-left: 3px solid var(--accent); padding-left: 0.6rem; margin-bottom: 0.75rem; }
+.ledger-theorem .stmt { font-weight: bold; }
+.ledger-theorem .ver { color: #6b6455; font-size: 0.85rem; }
+.ledger-theorem ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
+.ledger-definitions { margin-bottom: 0.75rem; }
+.ledger-definitions .def { margin-bottom: 0.4rem; }
+.ledger-definitions .def.active { border-left: 3px solid var(--good); padding-left: 0.5rem; }
+.ledger-definitions .def.inactive { color: var(--dead); }
+.ledger-definitions .def .label { font-weight: bold; }
+.ledger-shapes .shape-row { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.15rem 0; }
+.status-live { color: var(--accent); font-weight: bold; }
+.status-neutralized { color: var(--good); }
+.status-unreachable { color: var(--dead); font-style: italic; }
+.status-passed { color: var(--good); }
+
+/* ---- Epilogue ---- */
+.epilogue-tables { overflow-y: auto; }
+.epilogue-tables table { border-collapse: collapse; width: 100%; margin-bottom: 1rem; font-size: 0.9rem; }
+.epilogue-tables th, .epilogue-tables td { border: 1px solid #d8d2c2; padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
+.epilogue-tables th { background: var(--ledger); }
+.hist-bar { display: inline-block; height: 0.9rem; background: var(--accent); margin-right: 0.4rem; vertical-align: text-bottom; }

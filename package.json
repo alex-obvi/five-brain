@@ -1,0 +1,17 @@
+{
+  "name": "five-brain",
+  "version": "1.0.0",
+  "description": "Proofs & Refutations — an interactive Lakatos game (Euler's formula, played as epistemology)",
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes http-server -p 8080 -c-1 .",
+    "test": "node --test tests/",
+    "lint": "eslint . && tsc -p jsconfig.json"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "eslint": "^9.0.0",
+    "typescript": "^5.5.0"
+  }
+}
