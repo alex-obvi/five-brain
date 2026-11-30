@@ -344,7 +344,7 @@ export function transition (state, action) {
       else s.counterexamples[shapeId] = { status: 'neutralized', response: method }
       for (const kill of eff.kills || []) {
         if (SHAPES[kill] && s.counterexamples[kill].status === 'live') {
-          s.counterexamples[kill] = { status: 'neutralized', response: method, via: `${shapeId}'s ${METHOD_LABELS[method]}` }
+          s.counterexamples[kill] = { status: 'neutralized', response: method, via: `by ${SHAPES[shapeId].name}'s ${METHOD_LABELS[method].toLowerCase()}` }
         }
       }
       recomputeExclusions(s)
