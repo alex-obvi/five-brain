@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proofs &amp; Refutations — an interactive Lakatos game</title>
+  <meta name="description" content="Prove V − E + F = 2 the way Cauchy did, watch it break, and choose — as the class did — how mathematics should respond.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="persistence-banner" class="banner hidden" role="status">
+    Progress will not survive a reload (storage unavailable in this browser session). The game stays fully playable.
+  </div>
+
+  <header class="topbar">
+    <h1>Proofs &amp; Refutations</h1>
+    <p class="topbar-sub">an interactive Lakatos game — Euler's formula under classroom fire</p>
+    <div class="topbar-actions">
+      <button id="btn-undo" class="ghost" type="button" title="Undo the last move (pure state transitions make this free)">Undo</button>
+      <button id="btn-restart" class="ghost" type="button" title="Abandon this run and start over">Restart</button>
+    </div>
+  </header>
+
+  <main id="app" class="layout">
+    <!-- Blackboard: the SVG stage -->
+    <section id="blackboard" class="blackboard" aria-label="Blackboard: the figure under discussion">
+      <div id="board-heading" class="board-heading"></div>
+      <div id="stage" class="stage" aria-live="polite"></div>
+      <div id="count-tally" class="count-tally" aria-live="polite"></div>
+      <div id="board-actions" class="board-actions"></div>
+    </section>
+
+    <!-- Classroom column: transcript + current beat + response buttons -->
+    <section id="classroom" class="classroom" aria-label="Classroom dialogue">
+      <h2 class="sr-only">Classroom</h2>
+      <div id="transcript" class="transcript"></div>
+      <div id="beat" class="beat"></div>
+      <div id="choices" class="choices" aria-live="polite"></div>
+    </section>
+
+    <!-- Ledger: definitions + theorem + counterexample fates -->
+    <aside id="ledger" class="ledger" aria-label="Definitions ledger">
+      <h2>Ledger</h2>
+      <div id="ledger-theorem" class="ledger-theorem"></div>
+      <div id="ledger-definitions" class="ledger-definitions"></div>
+      <div id="ledger-shapes" class="ledger-shapes"></div>
+      <button id="btn-epilogue" class="ghost hidden" type="button">Open the epilogue early</button>
+    </aside>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
